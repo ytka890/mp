@@ -141,7 +141,6 @@ class Map(metaclass=_MapMeta):
 
     @classmethod
     def _download_single_tile(cls, args):
-        """Скачивает один тайл из кэша на диске или с CDN."""
         zoom, tx, ty, dx, dy = args
         tile_path = os.path.join(cls._cache_dir, f"t_{zoom}_{tx}_{ty}.png")
 
@@ -189,7 +188,6 @@ class Map(metaclass=_MapMeta):
 
     @classmethod
     def _fetch_centered_map(cls, lat, lon, zoom):
-        """Параллельно скачивает 9 тайлов в 9 потоков и склеивает их."""
         cx, cy, x_frac, y_frac = cls._deg2num(lat, lon, zoom)
         tasks = [
             (zoom, cx + dx, cy + dy, dx, dy)
@@ -324,7 +322,6 @@ class Map(metaclass=_MapMeta):
 
     @classmethod
     def interactive(cls):
-        """Интерактивный ввод координат и мгновенная смена размера/масштаба."""
         print("=== НАСТРОЙКА КАРТЫ ===")
         raw_coords = input(
             "Введите координаты через запятую или пробел (Enter — автоопределение): "
@@ -371,7 +368,7 @@ class Map(metaclass=_MapMeta):
             )
             cmd = (
                 input(
-                    "\nКоманды: [+] приблизить  [-] отдалить  [s/m/l/a] размер  [c] новые координаты  [q] выход: "
+                    "Команды: [+] приблизить  [-] отдалить  [s/m/l/a] размер  [c] новые координаты  [q] выход: "
                 )
                 .strip()
                 .lower()
